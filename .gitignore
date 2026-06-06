@@ -1,0 +1,5 @@
+node_modules
+dist
+battery-log.csv
+*.local
+.DS_Store

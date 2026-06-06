@@ -1,0 +1,8 @@
+Timestamp,Percent,PowerState,Charging,IdleSeconds
+2026-06-04T20:00:00,100,AC,True,5
+2026-06-04T20:30:00,100,Battery,False,3
+2026-06-04T21:00:00,92,Battery,False,2
+2026-06-04T21:30:00,84,Battery,False,400
+2026-06-04T22:00:00,78,Battery,False,8
+2026-06-04T22:30:00,70,AC,True,4
+2026-06-04T23:00:00,85,AC,True,6

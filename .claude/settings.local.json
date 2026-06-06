@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v '^ *$')",
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(node verify-parser.mjs)",
+      "Bash(grep -o 'COMPUTER NAME.\\\\{0,180\\\\}' battery-report.html)",
+      "Bash(grep -o '2023-07-31[^<]*</td>.\\\\{0,400\\\\}' battery-report.html)",
+      "Bash(grep -o '<td[^>]*>COMPUTER NAME.\\\\{0,260\\\\}' battery-report.html)",
+      "Bash(awk 'NR>=557 && NR<=600' battery-report.html)",
+      "Bash(grep -o 'class=\"even  1\"[^!]\\\\{0,420\\\\}')",
+      "Bash(grep -o '.\\\\{40\\\\}COMPUTER NAME.\\\\{0,200\\\\}' battery-report.html)",
+      "Bash(python3 -c ' *)",
+      "Bash(node --input-type=module -e ' *)",
+      "Bash(cp /tmp/sample-log.csv ./sample-log.csv)",
+      "Bash(rm -f verify-parser.mjs)"
+    ]
+  }
+}
