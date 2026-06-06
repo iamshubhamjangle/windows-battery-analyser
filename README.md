@@ -6,9 +6,9 @@ charge curve and screen-on time of your own machine.
 
 It accepts **two kinds of input**, auto-detected on upload:
 
-| Input | Source | What you get |
-| --- | --- | --- |
-| `report.html` | `powercfg /batteryreport` | Battery name, capacity, **health %**, cycle count, 3-year capacity-degradation chart, weekly battery-vs-AC usage |
+| Input             | Source                          | What you get                                                                                                                    |
+| ----------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `report.html`     | `powercfg /batteryreport`       | Battery name, capacity, **health %**, cycle count, 3-year capacity-degradation chart, weekly battery-vs-AC usage                |
 | `battery-log.csv` | `battery-logger.ps1` (included) | Phone-style **percent-vs-time** curve (green = charging, amber = on battery), **screen-on time** & drain rate since last unplug |
 
 Everything is parsed **locally in your browser** — no file ever leaves your machine.
@@ -77,9 +77,21 @@ elevated PowerShell, adjust the path):
 
 ```powershell
 $action  = New-ScheduledTaskAction -Execute 'powershell.exe' `
-  -Argument '-ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\path\to\battery-logger.ps1"'
+  -Argument '-ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Shubham\Code\Projects\PROJECTS - Full Stack\windows-battery-analyser\windows-battery-analyser\battery-logger.ps1" -OutFile "C:\Shubham\Code\Projects\PROJECTS - Full Stack\windows-battery-analyser\windows-battery-analyser\battery-log.csv"'
 $trigger = New-ScheduledTaskTrigger -AtLogOn
 Register-ScheduledTask -TaskName 'BatteryLogger' -Action $action -Trigger $trigger
+```
+
+**Important:** Include `-OutFile` in the argument above so the log file path is passed correctly when the task runs as a system service.
+
+Run the task immediately (to test)
+```powershell
+Start-ScheduledTask -TaskName 'BatteryLogger'
+```
+
+Check if task ran successfully
+```powershell
+Get-ScheduledTaskInfo -TaskName 'BatteryLogger'  # LastRunTime should be recent, LastTaskResult should be 0
 ```
 
 ---
